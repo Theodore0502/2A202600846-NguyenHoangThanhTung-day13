@@ -1,0 +1,53 @@
+{
+  "phase": "public",
+  "n": 1,
+  "users": null,
+  "turns": null,
+  "config_used": {
+    "provider": "openai",
+    "model": "qwen3.5-flash-2026-02-23",
+    "model_price_tier": "premium",
+    "max_steps": 12,
+    "loop_guard": true,
+    "temperature": 0.2,
+    "context_size": 8,
+    "verbose_system": true,
+    "retry": {
+      "enabled": true,
+      "max_attempts": 3,
+      "backoff_ms": 200
+    },
+    "cache": {
+      "enabled": true
+    },
+    "normalize_unicode": true,
+    "redact_pii": true,
+    "session_drift_rate": 0.06,
+    "context_reset_every": 0,
+    "tool_error_rate": 0.18,
+    "catalog_override": {},
+    "planner": false,
+    "verify": false,
+    "self_consistency": 1,
+    "tool_budget": 4,
+    "prompt_chars": 1152,
+    "custom_prompt": true
+  },
+  "results": [
+    {
+      "qid": "test-single-trace",
+      "question": "Mua 2 iPad dung ma WINNER, ship Ha Noi - tong cong bao nhieu VND?",
+      "answer": "Dựa trên yêu cầu của bạn, tôi đã kiểm tra tồn kho cho iPad (đơn giá 18.000.000 VND), áp dụng mã giảm giá WINNER (giảm 10%) và tính phí vận chuyển đến Hà Nội là 30.000 VND.\nChi tiết tính toán:\n- Tạm tính: 18.000.000 * 2 = 36.000.000 VND\n- Giảm giá 10%: 36.000.000 * 10 // 100 = 3.600.000 VND\n- Còn lại: 32.400.000 VND\n- Vận chuyển: 30.000 VND\n\nTong cong: 32430000 VND",
+      "status": "ok",
+      "session": "test-session",
+      "turn": 0,
+      "ts": "2026-06-13T00:00:00.107783Z"
+    }
+  ],
+  "sealed": {
+    "alg": "HMAC-SHA256",
+    "note": "binary-measured metrics for scoring; build your own observability in wrapper.py",
+    "data": "W3siZXJyb3IiOiBudWxsLCAibGF0ZW5jeV9tcyI6IDEzNzUxLCAibW9kZWwiOiAicXdlbjMtbWF4IiwgInBpaSI6IGZhbHNlLCAicHJvdmlkZXIiOiAib3BlbmFpIiwgInN0ZXBzIjogMiwgInRvb2xzX3VzZWQiOiBbImNoZWNrX3N0b2NrIiwgImdldF9kaXNjb3VudCIsICJjYWxjX3NoaXBwaW5nIl0sICJ1c2FnZSI6IHsiY29tcGxldGlvbl90b2tlbnMiOiAyODMsICJwcm9tcHRfdG9rZW5zIjogMjUxNjAsICJ0b3RhbF90b2tlbnMiOiAyNTQ0M319XQ==",
+    "sig": "e986b0a104690cfcd6f0643c01b48c7a940bcdcf55644234db4367f99df0394c"
+  }
+}

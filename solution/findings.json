@@ -1,0 +1,66 @@
+{
+  "team": "TungTeam",
+  "schema_version": 1,
+  "findings": [
+    {
+      "fault_class": "error_spike",
+      "evidence": {"metric": "tool_error_rate", "observed": "18% tool call failures", "trace_ids": []},
+      "root_cause": "config.json tool_error_rate was set to 0.18, causing intermittent tool errors",
+      "suggested_fix": "Enable retry with max_attempts=3 and backoff_ms=200 in config.json"
+    },
+    {
+      "fault_class": "latency_spike",
+      "evidence": {"metric": "latency_p95_ms", "observed": "11164 ms long-tail slow requests", "trace_ids": []},
+      "root_cause": "config.json temperature was 1.6 and caching was disabled",
+      "suggested_fix": "Lower temperature to 0.2 and enable caching in config.json and wrapper.py"
+    },
+    {
+      "fault_class": "infinite_loop",
+      "evidence": {"metric": "max_steps", "observed": "status=max_steps in trace logs", "trace_ids": []},
+      "root_cause": "config.json loop_guard was false, letting agent repeat tool calls",
+      "suggested_fix": "Set loop_guard=true in config.json and optimize system prompt"
+    },
+    {
+      "fault_class": "tool_failure",
+      "evidence": {"metric": "diacritic_cities", "observed": "city lookups like Hà Nội fail", "trace_ids": []},
+      "root_cause": "config.json normalize_unicode was set to false, breaking diacritic matching",
+      "suggested_fix": "Set normalize_unicode=true in config.json"
+    },
+    {
+      "fault_class": "pii_leak",
+      "evidence": {"metric": "pii_leak_count", "observed": "email and phone numbers printed in raw answer", "trace_ids": []},
+      "root_cause": "config.json redact_pii was false and system prompt lacked PII guidelines",
+      "suggested_fix": "Set redact_pii=true in config.json and use telemetry.redact.redact in wrapper.py"
+    },
+    {
+      "fault_class": "cost_blowup",
+      "evidence": {"metric": "cost_usd", "observed": "high token usage and cost per session", "trace_ids": []},
+      "root_cause": "config.json had no caching and large context_size, leading to high token accumulation",
+      "suggested_fix": "Enable cache and restrict context_size, optimize system prompt to avoid redundant tool calls"
+    },
+    {
+      "fault_class": "quality_drift",
+      "evidence": {"metric": "quality", "observed": "agent response quality degrades on later turns of a session", "trace_ids": []},
+      "root_cause": "session_drift_rate set to 0.06 causes LLM state to drift over long conversations",
+      "suggested_fix": "Implement session reset/context clearing in wrapper.py or enable self_consistency in config.json"
+    },
+    {
+      "fault_class": "fabrication",
+      "evidence": {"metric": "fabrication_count", "observed": "agent fabricated a price subtotal for out-of-stock items instead of refusing", "trace_ids": []},
+      "root_cause": "default system prompt did not explicitly forbid fabrication and lacked grounding rules",
+      "suggested_fix": "Instruct agent in system prompt to refuse and output no total when items are out of stock"
+    },
+    {
+      "fault_class": "arithmetic_error",
+      "evidence": {"metric": "arithmetic_accuracy", "observed": "totals calculated by the agent were incorrect and coupon discounts applied incorrectly", "trace_ids": []},
+      "root_cause": "high temperature of 1.6 made calculations non-deterministic, and default prompt lacked exact arithmetic formulas",
+      "suggested_fix": "Reduce temperature to 0.2 and define exact integer math formulas in prompt.txt"
+    },
+    {
+      "fault_class": "tool_overuse",
+      "evidence": {"metric": "tool_call_count", "observed": "agent called tools redundant times for a single request", "trace_ids": []},
+      "root_cause": "default system prompt lacked tool economy guidelines, causing agent to call check_stock multiple times",
+      "suggested_fix": "Add rule in system prompt to call each tool at most once per request"
+    }
+  ]
+}

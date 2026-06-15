@@ -1,0 +1,57 @@
+{
+  "answer": "Dựa trên yêu cầu của bạn, tôi đã kiểm tra tồn kho cho iPad (đơn giá 18.000.000 VND), áp dụng mã giảm giá WINNER (giảm 10%) và tính phí vận chuyển đến Hà Nội là 30.000 VND.\nChi tiết tính toán:\n- Tạm tính: 18.000.000 * 2 = 36.000.000 VND\n- Giảm giá 10%: 36.000.000 * 10 // 100 = 3.600.000 VND\n- Còn lại: 32.400.000 VND\n- Vận chuyển: 30.000 VND\n\nTong cong: 32430000 VND",
+  "status": "ok",
+  "steps": 2,
+  "trace": [
+    {
+      "step": 1,
+      "action": "check_stock({'item_name': 'iPad'})",
+      "tool": "check_stock",
+      "observation": {
+        "item": "ipad",
+        "found": true,
+        "in_stock": true,
+        "quantity": 7,
+        "unit_price_vnd": 18000000,
+        "weight_kg": 0.45
+      }
+    },
+    {
+      "step": 1,
+      "action": "get_discount({'coupon_code': 'WINNER'})",
+      "tool": "get_discount",
+      "observation": {
+        "code": "WINNER",
+        "valid": true,
+        "percent": 10
+      }
+    },
+    {
+      "step": 2,
+      "action": "calc_shipping({'weight_kg': 0.9, 'destination': 'Ha Noi'})",
+      "tool": "calc_shipping",
+      "observation": {
+        "destination": "ha noi",
+        "weight_kg": 0.9,
+        "cost_vnd": 30000
+      }
+    }
+  ],
+  "meta": {
+    "model": "qwen3-max",
+    "provider": "openai",
+    "latency_ms": 13751,
+    "usage": {
+      "prompt_tokens": 25160,
+      "completion_tokens": 283,
+      "total_tokens": 25443
+    },
+    "session_id": "test-session",
+    "turn_index": 0,
+    "tools_used": [
+      "check_stock",
+      "get_discount",
+      "calc_shipping"
+    ]
+  }
+}

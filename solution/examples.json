@@ -1,0 +1,13 @@
+{
+  "examples": [
+    {
+      "question": "Mua 2 iPhone dung ma WINNER, ship Ha Noi - tong bao nhieu?",
+      "steps": [
+        {"tool": "check_stock", "args": {"product": "iPhone"}},
+        {"tool": "get_discount", "args": {"coupon": "WINNER"}},
+        {"tool": "calc_shipping", "args": {"destination": "Ha Noi", "weight_kg": 0.4}}
+      ],
+      "answer": "Tong cong: 39630000 VND"
+    }
+  ]
+}
